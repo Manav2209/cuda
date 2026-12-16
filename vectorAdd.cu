@@ -15,7 +15,7 @@ int main() {
     size_t size = numElements * sizeof(float);
     std::cout << "[Vector addition of " << numElements << " elements]\n";
 
-    // Allocate host memory
+    // Allocate host memory  -- CPU ram
     float *h_A = (float *)malloc(size);
     float *h_B = (float *)malloc(size);
     float *h_C = (float *)malloc(size);
@@ -26,7 +26,7 @@ int main() {
         h_B[i] = rand() / (float)RAND_MAX;
     }
 
-    // Allocate device memory
+    // Allocate device memory -- GPU ram 
     float *d_A = NULL;
     float *d_B = NULL;
     float *d_C = NULL;
@@ -34,11 +34,11 @@ int main() {
     cudaMalloc((void **)&d_B, size);
     cudaMalloc((void **)&d_C, size);
 
-    // Copy host memory to device memory
+    // Copy host memory to device memory  step 2
     cudaMemcpy(d_A, h_A, size, cudaMemcpyHostToDevice);
     cudaMemcpy(d_B, h_B, size, cudaMemcpyHostToDevice);
 
-    // Launch the CUDA Kernel
+    // Launch the CUDA Kernel   step 3
     int threadsPerBlock = 256;
     int blocksPerGrid = (numElements + threadsPerBlock - 1) / threadsPerBlock;
     std::cout << "CUDA kernel launch with " << blocksPerGrid << " blocks of " << threadsPerBlock << " threads\n";
